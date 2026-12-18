@@ -1,0 +1,105 @@
+http|MDN · Overview of HTTP|https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview
+tls|IETF · TLS 1.3|https://www.rfc-editor.org/rfc/rfc8446.html
+h2|IETF · HTTP/2|https://www.rfc-editor.org/rfc/rfc9113.html
+tcp|IETF · TCP|https://www.rfc-editor.org/rfc/rfc9293.html
+udp|IETF · UDP usage|https://www.rfc-editor.org/rfc/rfc8085.html
+dns|Cloudflare · DNS|https://www.cloudflare.com/learning/dns/what-is-dns/
+grpc|gRPC · Core concepts|https://grpc.io/docs/what-is-grpc/core-concepts/
+gql|GraphQL · Queries|https://graphql.org/learn/queries/
+ws|MDN · WebSocket|https://developer.mozilla.org/en-US/docs/Web/API/WebSocket
+poll|IETF · Long polling and streaming|https://www.rfc-editor.org/rfc/rfc6202.html
+sse|MDN · Server-sent events|https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events
+proxy|Cloudflare · Reverse proxy|https://www.cloudflare.com/learning/cdn/glossary/reverse-proxy/
+gw|AWS · API Gateway|https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html
+lb|Google SRE · Load balancing in the datacenter|https://sre.google/sre-book/load-balancing-datacenter/
+nginx|NGINX · Load balancing|https://nginx.org/en/docs/http/load_balancing.html
+cdn|Cloudflare · CDN|https://www.cloudflare.com/learning/cdn/what-is-a-cdn/
+cachehttp|IETF · HTTP caching|https://www.rfc-editor.org/rfc/rfc9111.html
+data|Microsoft · Data store models|https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-overview
+tx|PostgreSQL · Transactions|https://www.postgresql.org/docs/current/tutorial-transactions.html
+idx|PostgreSQL · Index types|https://www.postgresql.org/docs/current/indexes-types.html
+bt|PostgreSQL · B-tree implementation|https://www.postgresql.org/docs/current/btree.html
+lsm|Google · LevelDB implementation|https://github.com/google/leveldb/blob/main/doc/impl.md
+iso|PostgreSQL · Isolation|https://www.postgresql.org/docs/current/transaction-iso.html
+locks|PostgreSQL · Explicit locking|https://www.postgresql.org/docs/current/explicit-locking.html
+rep|PostgreSQL · Warm standby|https://www.postgresql.org/docs/current/warm-standby.html
+part|PostgreSQL · Partitioning|https://www.postgresql.org/docs/current/ddl-partitioning.html
+pool|PgBouncer · Pooling features|https://www.pgbouncer.org/features.html
+2pc|PostgreSQL · Two-phase transactions|https://www.postgresql.org/docs/current/two-phase.html
+saga|AWS · Saga orchestration|https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html
+shard|Microsoft · Sharding|https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding
+dynamo|Amazon · Dynamo paper|https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
+cache|AWS Builders’ Library · Caching challenges|https://aws.amazon.com/builders-library/caching-challenges-and-strategies/
+aside|Microsoft · Cache-aside|https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside
+redis|Redis · Eviction|https://redis.io/docs/latest/develop/reference/eviction/
+expire|Redis · EXPIRE|https://redis.io/docs/latest/commands/expire/
+mem|Memcached · Overview|https://docs.memcached.org/
+cluster|Redis · Cluster specification|https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/
+write|AWS · Caching strategies|https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html
+back|Hazelcast · Map store|https://docs.hazelcast.com/hazelcast/5.5/mapstore/implement-a-mapstore
+cap|Brewer · CAP twelve years later|https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/
+pac|Daniel Abadi · PACELC|https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf
+models|Jepsen · Consistency models|https://jepsen.io/consistency
+raft|Ongaro & Ousterhout · Raft paper|https://raft.github.io/raft.pdf
+cons|Google SRE · Distributed consensus|https://sre.google/sre-book/managing-critical-state/
+lease|Kleppmann · Fencing tokens|https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html
+idem|Stripe · Idempotent requests|https://docs.stripe.com/api/idempotent_requests
+retry|AWS Builders’ Library · Timeouts and retries|https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+over|Google SRE · Handling overload|https://sre.google/sre-book/handling-overload/
+fail|Google SRE · Cascading failures|https://sre.google/sre-book/addressing-cascading-failures/
+circuit|Microsoft · Circuit breaker|https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker
+bulk|Microsoft · Bulkhead|https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead
+kafka|Apache Kafka · Design|https://kafka.apache.org/41/design/design/
+kintro|Apache Kafka · Introduction|https://kafka.apache.org/41/getting-started/introduction/
+rabbit|RabbitMQ · Acknowledgements and confirms|https://raw.githubusercontent.com/rabbitmq/rabbitmq-website/main/docs/confirms.md
+mq|RabbitMQ · Queues|https://raw.githubusercontent.com/rabbitmq/rabbitmq-website/main/docs/queues.md
+dlq|RabbitMQ · Dead lettering|https://raw.githubusercontent.com/rabbitmq/rabbitmq-website/main/docs/dlx.md
+sqs|AWS · SQS standard queues|https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues.html
+sns|AWS · SNS fanout|https://docs.aws.amazon.com/sns/latest/dg/welcome.html
+out|AWS · Transactional outbox|https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html
+es|Microsoft · Event sourcing|https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing
+cqrs|Microsoft · CQRS|https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs
+docker|Docker · Containers and images|https://docs.docker.com/get-started/docker-overview/
+k8s|Kubernetes · Components|https://kubernetes.io/docs/concepts/overview/components/
+lambda|AWS · Lambda best practices|https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html
+ddb|AWS · DynamoDB core concepts|https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html
+s3|AWS · S3 overview|https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html
+auth|OWASP · Authorization|https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+oauth|IETF · OAuth security best practice|https://www.rfc-editor.org/rfc/rfc9700.html
+jwt|IETF · JWT best current practices|https://www.rfc-editor.org/rfc/rfc8725.html
+rate|Stripe Engineering · Rate limiters|https://stripe.com/blog/rate-limiters
+otel|OpenTelemetry · Signals|https://opentelemetry.io/docs/concepts/signals/
+metrics|Prometheus · Metric types|https://prometheus.io/docs/concepts/metric_types/
+dr|AWS · Disaster recovery|https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/plan-for-disaster-recovery-dr.html
+slo|Google SRE · Service objectives|https://sre.google/sre-book/service-level-objectives/
+pay|Stripe · Payment Intents|https://docs.stripe.com/payments/paymentintents/lifecycle
+webhook|Stripe · Webhooks|https://docs.stripe.com/webhooks
+video|IETF · HTTP Live Streaming|https://www.rfc-editor.org/rfc/rfc8216.html
+robots|IETF · Robots exclusion protocol|https://www.rfc-editor.org/rfc/rfc9309.html
+sync|AWS · Conditional writes|https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html
+geo|Uber · H3 indexing|https://h3geo.org/docs/
+rag|Lewis et al. · Retrieval-augmented generation|https://arxiv.org/abs/2005.11401
+agent|Anthropic · Building effective agents|https://www.anthropic.com/engineering/building-effective-agents
+yjs|Yjs · Collaborative editing|https://docs.yjs.dev/
+flags|OpenFeature · Evaluation|https://openfeature.dev/specification/sections/flag-evaluation/
+java|Oracle · Java objects|https://dev.java/learn/language/oop/classes-objects/
+interface|Oracle · Interfaces|https://dev.java/learn/language/oop/interfaces/
+pattern|Refactoring.Guru · Pattern catalog|https://refactoring.guru/design-patterns/catalog
+di|Fowler · Dependency injection|https://martinfowler.com/articles/injection.html
+repo|Fowler · Repository|https://martinfowler.com/eaaCatalog/repository.html
+uml|OMG · UML specification|https://www.omg.org/spec/UML/
+solid|Robert Martin · Design principles|https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html
+tao|Meta Engineering · TAO and the social graph|https://engineering.fb.com/2013/06/25/core-infra/tao-the-power-of-the-graph/
+memscale|USENIX · Scaling Memcache at Facebook|https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala
+oca|Netflix · Open Connect|https://openconnect.netflix.com/en/
+gcp|Google Cloud · Reliability framework|https://cloud.google.com/architecture/framework/reliability
+gfs|Google Research · The Google File System|https://research.google/pubs/the-google-file-system/
+gtrace|Google Research · Dapper|https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/
+probes|Kubernetes · Liveness, readiness and startup|https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+ddbreads|AWS · Read consistency|https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html
+sqsvis|AWS · Visibility timeout|https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html
+jwtsec|IETF · JSON Web Token|https://www.rfc-editor.org/rfc/rfc7519.html
+cacheexp|Redis · Key expiry|https://redis.io/docs/latest/develop/using-commands/keyspace/
+sagaref|AWS · Cloud design patterns|https://aws.amazon.com/architecture/
+zap|Dropbox Engineering · Streaming file synchronization|https://dropbox.tech/infrastructure/streaming-file-synchronization
+trie|Elastic · Completion suggester|https://www.elastic.co/guide/en/elasticsearch/reference/current/search-suggesters.html

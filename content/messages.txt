@@ -1,0 +1,30 @@
+URL Shortener|Create link>Insert unique code|Submit long URL>Store mapping~Emit visit>Roll up count|Resolve code>Check cache>Load destination
+Rate Limiter|Submit request>Spend token|Set quota>Save version~Refill and debit>Admit if allowed|Send credentials>Find quota~Check allowance
+Distributed Cache|Put value>Save with TTL|Put key>Find owner>Copy version|Get key>Route by token~Load after miss
+Chat Messaging System|Send ciphertext>Persist message|Send with ID>Route by chat>Commit sequence>Publish pointer>Push message|Resume cursor>Check member>Read after cursor
+Photo Sharing System|Post photo>Save record~Save bytes|Upload original>Notify completion>Dispatch resize>Mark variants ready>Publish post IDs|Open feed>Read references>Check privacy>Grant access
+News Feed|Read timeline>Join recent posts|Submit post>Record event>Dispatch pointers>Append post ID|Read home>Fetch candidates~Pull recent posts~Filter blocked IDs
+Video Streaming System|Upload video>Store source>Transcode|Upload parts>Enqueue video>Claim rendition>Write segments|Start video>Locate playlist~Fetch segment>Load bytes
+Subscription Streaming Platform|Start playback>Verify rights~Fetch video|Submit master>Publish variants>Preposition bytes~Start session>Validate territory|Browse catalog~Play title>Check subscription~Get segment>Refill edge
+Ride Booking System|Request ride>Find drivers|Publish GPS>Update position~Create request>Claim driver>Queue offer|Expand search>Remove stale IDs>Rank by ETA
+Cloud File Storage|Upload file>Store bytes~Save pointer|Upload parts>Assemble object~Commit hashes>Advance version|List folder>Query children~Request download>Fetch bytes
+File Synchronization|Push changes>Compare version|Upload new blocks~Submit manifest>Check base>Append change|Resume after ID>Fetch deltas~Get block list>Fetch differences
+Search Autocomplete|Send prefix>Match and sort|Record counts>Build top lists>Publish index|Suggest prefix>Forward miss>Walk characters
+Notification System|Request send>Submit message|Store event>Route by user>Enqueue sends>Claim delivery>Send with key|Request status>Find attempts~Recheck opt-in
+Distributed Job Scheduler|Wake scheduler>Scan due jobs>Dispatch run|Save next run>Claim due jobs>Publish occurrence>Acquire lease|Read run result~Query due window
+Web Crawler|Enqueue URL>Dispatch URL>Submit document>Save content|Group by host>Claim eligible URL>Parse links>Save permitted page|Check eligibility~Resolve page>Fetch by hash
+Distributed Message Queue|Send job>Save ready row>Lease job|Send job>Select group owner>Replicate entry|Long poll>Claim ready work>Store generation
+Payment Processing System|Create intent>Authorize~Persist outcome|Reserve intent>Save command>Dispatch with key>Authorize funds~Send signed event>Record capture|Get payment>Read state~Verify outcome
+Digital Wallet|Submit transfer>Post two entries|Request transfer>Lock and post>Persist log~Emit posting>Project statement|Get balance>Read current funds~List entries
+Ticket Booking System|Hold seats>Lock and reserve|Join queue>Admit buyer>Claim seats>Queue payment|Open seat map>Refresh on miss
+E-commerce Platform|Place order>Snapshot prices~Authorize charge|Submit quote>Record pending>Hold units>Authorize charge>Release shipment|Browse catalog>Fetch missing items>Query products
+Inventory Management System|Reserve units>Conditional update|Request hold>Route by SKU>Record movement>Refresh quantities|Check quantity>Read estimate~Validate stock
+Distributed Logging System|Emit event>Index fields|Append batch>Consume batch>Send safe fields>Index segment~Archive batch|Search time range>Query postings~Scan archives
+Metrics Monitoring System|Expose samples>Write samples>Evaluate alerts|Return samples>Append batch>Ingest samples>Compact blocks|Run range query>Fetch sample blocks~Evaluate rule
+API Gateway Design|Send request>Forward request|Update route>Check policies>Roll out version|Submit request>Route connection>Forward with limit
+Webhook Delivery System|Emit event>Send notification|Save event>Find subscribers>Schedule attempts>Claim delivery>Send signed body|List deliveries>Read attempts
+Real-Time Collaborative Editor|Submit edit>Append revision|Send update>Route to room>Persist operation>Compact history|Get snapshot~Send state vector>Replay gaps
+AI Agent Execution Platform|Submit goal>Plan step>Validate proposal|Record goal>Queue step>Claim task>Check grant>Run approved tool~Request next action|Subscribe>Resume by offset~Inspect effects
+RAG-Based AI Application|Find evidence>Pass passages>Generate answer|Extract text>Split passages>Queue vectors>Write index|Find evidence>Rank candidates>Check permission>Send context>Validate source IDs
+Feature Flag Service|Evaluate key>Read rules|Submit change>Commit revision>Send snapshot>Install rules|Evaluate subject>Read local rules
+Distributed Key-Value Store|Put value>Append change>Apply update|Submit command>Route to leader>Commit log index>Apply in order|Get key>Check leadership>Read after apply
