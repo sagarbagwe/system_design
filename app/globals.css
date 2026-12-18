@@ -1308,3 +1308,170 @@ small.flex {
     padding-top: 153px;
   }
 }
+.reviewLink {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 15px 20px;
+}
+.reviewLink h3 {
+  font-size: 16px;
+}
+.reviewLink > svg {
+  color: var(--muted);
+}
+.reviewCount {
+  width: clamp(70px, 12vw, 145px);
+  text-align: right;
+}
+.reviewCount .meter {
+  margin-top: 6px;
+}
+.reviewSteps {
+  display: flex;
+  gap: 6px;
+}
+.reviewSteps span {
+  height: 6px;
+  flex: 1;
+  background: var(--line);
+  border-radius: 10px;
+}
+.reviewSteps .filled {
+  background: var(--good);
+}
+.reviewSteps .current {
+  background: var(--primary);
+}
+.recallPrompt {
+  display: grid;
+  gap: 15px;
+  background: linear-gradient(140deg, var(--soft), var(--selected));
+  border-radius: 14px;
+  padding: clamp(24px, 5vw, 54px) 8%;
+  justify-items: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.recallPrompt h3 {
+  font-size: 14px;
+  color: var(--primary);
+}
+.recallPrompt h2 {
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.recallAnswer {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.gradeButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.gradeButtons .btn {
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 4px;
+}
+.gradeButtons span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.gradeButtons .primary small {
+  color: white;
+}
+.interviewStatus {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--selected);
+  color: var(--primary);
+  border-radius: 8px;
+  gap: 6px;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+#search-results .row {
+  padding: 11px;
+  border-radius: 8px;
+  border: 0;
+}
+#search-results .row[aria-selected='true'] {
+  background: var(--selected);
+  color: var(--primary);
+}
+@media (max-width: 800px) {
+  .interviewStatus + .streak {
+    display: none;
+  }
+  .reviewLink {
+    padding: 12px;
+    gap: 10px;
+  }
+  .reviewLink .tile {
+    width: 35px;
+    height: 35px;
+    border-radius: 9px;
+  }
+  .reviewLink h3 {
+    font-size: 14px;
+  }
+  .reviewLink small {
+    font-size: 12px;
+  }
+  .reviewCount {
+    width: 44px;
+  }
+}
+@media (max-width: 420px) {
+  .interviewStatus {
+    font-size: 12px;
+    gap: 4px;
+    padding: 7px;
+  }
+  .interviewStatus ~ .divider {
+    display: none;
+  }
+  .gradeButtons span {
+    gap: 4px;
+    font-size: 13px;
+  }
+}
+.flip[aria-pressed='true'] h2 {
+  font:
+    500 16px/1.7 'Inter Variable',
+    sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 400px) {
+  .studyCard .cardNav {
+    gap: 6px;
+  }
+  .cardNav .btn {
+    padding: 7px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .cardNav .icon {
+    width: 29px;
+  }
+}
+@media (max-width: 1150px) {
+  header:has(.interviewStatus) .search span,
+  header:has(.interviewStatus) kbd {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  header:has(.interviewStatus) {
+    gap: 5px;
+  }
+}

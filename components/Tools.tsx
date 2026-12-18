@@ -1,3 +1,4 @@
+import { ReviewLink } from './Review'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -348,6 +349,7 @@ function Progress() {
           )
         })}
       </section>
+      <ReviewLink />
       <h2>Weak topics</h2>
       <p>
         Incorrect quizzes, flashcards marked for review, and interviews scored below 18/30 appear here. A

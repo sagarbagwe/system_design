@@ -33,9 +33,10 @@ import {
 } from 'lucide-react'
 import { Link, useLab, validRecord, type RecordBook } from '@/lib/state'
 import { library, find, streak, names, type Course } from '@/lib/catalog'
+import { DailyReview } from './Review'
 import Dashboard from './Dashboard'
 import { Catalog, Lesson } from './Learn'
-import { Practice, Mock } from './Practice'
+import { Practice, Mock, InterviewStatus } from './Practice'
 import { Tools } from './Tools'
 import { Playground } from './Diagram'
 export const nav: [string, [string, string, LucideIcon][]][] = [
@@ -83,6 +84,8 @@ function Content({ path }: { path: string }) {
   if (item) return <Lesson lesson={item} />
   if (path === 'playground') return <Playground />
   if (path === 'mock') return <Mock />
+  if (path === 'flashcards' && new URLSearchParams(route.split('?')[1]).get('mode') === 'daily')
+    return <DailyReview />
   if (['questions', 'flashcards'].includes(path)) return <Practice bank={path === 'questions'} />
   if (pages.some((p) => p[0] === path)) return <Tools page={path} />
   return (
@@ -101,6 +104,7 @@ export function Modal({ title, children }: { title: string; children: ReactNode 
   useEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
+    dialog.querySelector<HTMLInputElement>('[data-initial-focus]')?.focus()
     return () => dialog.close()
   }, [])
   return (
@@ -124,54 +128,115 @@ export function Modal({ title, children }: { title: string; children: ReactNode 
     </dialog>
   )
 }
+const normalize = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim()
+const searchItems = library.map((l) => ({
+  url: l.id,
+  title: l.title,
+  tag: names[l.course],
+  body: normalize(
+    [
+      l.group,
+      l.level,
+      'scope' in l ? 'hld' : l.course === 'low-level-design' ? 'lld' : '',
+      ...Object.values(l),
+    ].join(' ')
+  ),
+}))
 function SearchPanel() {
-  const { data, go } = useLab(),
-    [q, set] = useState('')
+  const { data, go } = useLab()
+  const [q, set] = useState('')
+  const [index, select] = useState(0)
+  const term = normalize(q)
+  const words = term.split(' ')
   const all = [
     ...pages.map(([url, title]) => ({ url, title, tag: 'Page', body: '' })),
-    ...data.notes.map((n) => ({ url: 'notes?note=' + n.id, title: n.title, tag: 'Note', body: n.body })),
-    ...library.map((l) => ({
-      url: l.id,
-      title: l.title,
-      tag: names[l.course],
-      body: Object.values(l).join(' '),
+    { url: 'flashcards?mode=daily', title: 'Daily review', tag: 'Practice', body: 'spaced repetition' },
+    ...data.notes.map((n) => ({
+      url: 'notes?note=' + n.id,
+      title: n.title,
+      tag: 'Note',
+      body: normalize(n.body),
     })),
+    ...searchItems,
   ]
-  const term = q.trim().toLowerCase()
   const results = all
-    .filter((r) =>
-      term.split(/\s+/).every((t) => (r.title + ' ' + r.tag + ' ' + r.body).toLowerCase().includes(t))
-    )
-    .sort(
-      (a, b) =>
-        Number(b.title.toLowerCase().includes(term)) - Number(a.title.toLowerCase().includes(term))
-    )
+    .flatMap((r) => {
+      const title = normalize(r.title)
+      const label = title + ' ' + normalize(r.tag)
+      if (!words.every((w) => label.includes(w) || r.body.includes(w))) return []
+      const rank =
+        title === term
+          ? 0
+          : title.startsWith(term)
+            ? 1
+            : title.includes(term)
+              ? 2
+              : words.every((w) => title.includes(w))
+                ? 3
+                : 4
+      return [{ ...r, rank }]
+    })
+    .sort((a, b) => a.rank - b.rank)
+  const active = Math.min(index, results.length - 1)
+  useEffect(() => {
+    document.getElementById('match-' + active)?.scrollIntoView({ block: 'nearest' })
+  }, [active, q])
   return (
     <Modal title="Search DesignLab">
       <input
-        ref={(el) => {
-          if (el) el.focus()
-        }}
+        data-initial-focus
+        role="combobox"
+        aria-label="Search topics, problems, notes"
+        aria-controls="search-results"
+        aria-expanded="true"
+        aria-autocomplete="list"
+        aria-activedescendant={active >= 0 ? 'match-' + active : undefined}
         placeholder="Search topics, problems, notes…"
         value={q}
-        onChange={(e) => set(e.target.value)}
+        onChange={(e) => {
+          set(e.target.value)
+          select(0)
+        }}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' && results.length) go(results[0].url)
+          if (e.nativeEvent.isComposing || !results.length) return
+          if (e.key === 'Enter') go(results[active].url)
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault()
+            select((active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length)
+          }
         }}
       />
-      <div className="scrollList mt-3">
-        {!results.length && <p>No matches. Try a shorter phrase.</p>}
-        {results.map((r) => (
-          <Link key={r.url} className="row" to={r.url}>
+      <div className="between mt-3">
+        <small role="status">
+          {results.length} {results.length === 1 ? 'result' : 'results'}
+        </small>
+        <small>↑ ↓ to select · Enter to open</small>
+      </div>
+      <div className="scrollList mt-3" id="search-results" role="listbox" aria-label="Search results">
+        {results.map((r, i) => (
+          <button
+            id={'match-' + i}
+            role="option"
+            tabIndex={-1}
+            aria-selected={active === i}
+            key={r.url}
+            className="row"
+            onClick={() => go(r.url)}
+          >
             <Search size={17} />
-            <div className="flex-1">
+            <span className="flex-1">
               {r.title}
               <small>{r.tag}</small>
-            </div>
+            </span>
             <ArrowRight size={16} />
-          </Link>
+          </button>
         ))}
       </div>
+      {!results.length && <p>No matches. Try a shorter phrase.</p>}
     </Modal>
   )
 }
@@ -244,7 +309,7 @@ function SettingsPanel() {
           <button
             className="btn primary"
             onClick={() => {
-              save(incoming)
+              save({ steps: undefined, reviews: undefined, ...incoming })
               open('')
             }}
           >
@@ -334,6 +399,7 @@ export default function Shell() {
             <kbd>⌘ K</kbd>
           </button>
           <div className="flex-1" />
+          {data.session && path !== 'mock' && <InterviewStatus session={data.session} />}
           <Link className="streak" to="progress">
             <Flame size={19} strokeWidth={2.2} />
             {count} day streak

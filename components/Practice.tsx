@@ -1,3 +1,4 @@
+import { ReviewLink } from './Review'
 import { useState, useEffect } from 'react'
 import {
   ArrowLeft,
@@ -19,7 +20,6 @@ import {
   quizzes,
   byTitle,
   library,
-  concepts,
   levels,
   cases,
   names,
@@ -28,6 +28,7 @@ import {
   type Scenario,
   type Item,
 } from '@/lib/catalog'
+import { dueCards, grade, promptFor } from '@/lib/review'
 import { script, rubrics } from '@/lib/interview'
 const optionsFor = (i: number) => {
   const q = quizzes[i],
@@ -59,8 +60,7 @@ export function QuizCard({
     save(
       (d) => ({
         attempts: { ...d.attempts, [q.topic]: { choice, right } },
-        weak: rated(d.weak, l.id, !right),
-        known: rated(d.known, l.id, right),
+        ...grade(d, l.id, dateKey(), right),
       }),
       true
     )
@@ -111,7 +111,7 @@ export function QuizCard({
   )
 }
 export function Practice({ bank }: { bank: boolean }) {
-  const { route, data, save } = useLab(),
+  const { route, data, save, today } = useLab(),
     params = new URLSearchParams(route.split('?')[1])
   const [mode, setMode] = useState(
       bank ? (params.get('tab') === 'quiz' ? 'Quizzes' : 'Interview questions') : 'Flashcards'
@@ -121,11 +121,13 @@ export function Practice({ bank }: { bank: boolean }) {
     [reviewed, remember] = useState<string[]>([]),
     [index, setIndex] = useState(0),
     [flip, setFlip] = useState(false)
-  const deck = bank ? library : concepts
-  const available = deck.filter(
+  const due = dueCards(data, today)
+  const available = library.filter(
     (l) =>
       (filter === 'All topics' ||
         filter === l.group ||
+        (filter === 'Bookmarks' && data.saved.includes(l.id)) ||
+        (filter === 'Due now' && due.includes(l.id)) ||
         (filter === 'Weak topics' && data.weak.includes(l.id)) ||
         (filter === 'To review' && !data.known.includes(l.id))) &&
       (l.title + ' ' + ('question' in l ? l.question : l.scope + ' ' + l.askDeep))
@@ -139,8 +141,8 @@ export function Practice({ bank }: { bank: boolean }) {
     setFlip(false)
   }
   function mark(l: Item, good: boolean) {
-    save((d) => ({ known: rated(d.known, l.id, good), weak: rated(d.weak, l.id, !good) }), true)
-    move(pos + ((filter === 'Weak topics' && good) || (filter === 'To review' && good) ? 0 : 1))
+    save((d) => grade(d, l.id, dateKey(), good), true)
+    move(pos + (filter === 'Due now' || (good && ['Weak topics', 'To review'].includes(filter)) ? 0 : 1))
   }
   const selected = quizzes
     .map((q, i) => ({ i, q }))
@@ -156,7 +158,7 @@ export function Practice({ bank }: { bank: boolean }) {
       )
     })
   const groups =
-    mode === 'Quizzes' ? quizzes.map((q) => byTitle(q.topic).group) : deck.map((l) => l.group)
+    mode === 'Quizzes' ? quizzes.map((q) => byTitle(q.topic).group) : library.map((l) => l.group)
   return (
     <div className="stack">
       <div className="pageTitle">
@@ -164,12 +166,10 @@ export function Practice({ bank }: { bank: boolean }) {
         <p>
           {bank
             ? 'Rehearse aloud, reveal a sample response, or test your understanding.'
-            : data.known.filter((id) => concepts.some((l) => l.id === id)).length +
-              ' of ' +
-              concepts.length +
-              ' concepts marked as known'}
+            : data.known.length + ' of ' + library.length + ' cards marked as known'}
         </p>
       </div>
+      {!bank && <ReviewLink />}
       {bank && (
         <div className="tabs">
           {['Interview questions', 'Quizzes'].map((m) => (
@@ -212,10 +212,13 @@ export function Practice({ bank }: { bank: boolean }) {
           {[
             'All topics',
             'Weak topics',
+            ...(!bank ? ['Bookmarks', 'Due now'] : []),
             ...(mode !== 'Interview questions' ? ['To review'] : []),
             ...new Set(groups),
           ].map((g) => (
-            <option key={g}>{g}</option>
+            <option key={g} value={g}>
+              {g === 'Due now' ? g + ' (' + due.length + ')' : g}
+            </option>
           ))}
         </select>
       </div>
@@ -261,8 +264,7 @@ export function Practice({ bank }: { bank: boolean }) {
           ))}
         </>
       ) : (
-        item &&
-        'question' in item && (
+        item && (
           <section className="card pad studyCard stack" key={item.id}>
             <div className="between">
               <span className="pill">{item.group}</span>
@@ -280,15 +282,15 @@ export function Practice({ bank }: { bank: boolean }) {
                 <Shuffle />
               </button>
             </div>
-            <button className="flip" onClick={() => setFlip(!flip)}>
+            <button className="flip" aria-pressed={flip} onClick={() => setFlip(!flip)}>
               <small>{flip ? 'Suggested answer' : item.title}</small>
-              <h2>{flip ? item.answer : item.question}</h2>
+              <h2>{flip ? promptFor(item).answer : promptFor(item).question}</h2>
               <span className="link">
                 <RotateCcw />
                 {flip ? 'Show question' : 'Reveal answer'}
               </span>
             </button>
-            <div className="between flex-wrap">
+            <div className="between flex-wrap cardNav">
               <button className="icon" aria-label="Previous card" onClick={() => move(pos - 1)}>
                 <ArrowLeft />
               </button>
@@ -315,7 +317,11 @@ export function Practice({ bank }: { bank: boolean }) {
         )
       )}
       {(mode === 'Quizzes' ? !selected.length : !available.length) && (
-        <div className="card pad">No matching items. Choose all topics or clear your search.</div>
+        <div className="card pad">
+          {filter === 'Due now' && !due.length
+            ? 'No cards are due. Choose all topics for more practice.'
+            : 'No matching items. Choose all topics or clear your search.'}
+        </div>
       )}
     </div>
   )
@@ -451,7 +457,7 @@ export function Mock() {
               (d) => ({
                 session: null,
                 history: [{ id: l.id, date: dateKey(), score }, ...d.history],
-                weak: rated(d.weak, l.id, score < 18),
+                ...grade(d, l.id, dateKey(), score >= 18),
                 notes: [
                   {
                     id: String(Date.now()),
@@ -493,24 +499,55 @@ export function Mock() {
     )
   return <Live s={s} l={l} patch={patch} />
 }
-function Live({ s, l, patch }: { s: Interview; l: Scenario; patch: (v: Partial<Interview>) => void }) {
+function formatTime(left: number) {
+  return [Math.floor(left / 60), left % 60].map((n) => String(n).padStart(2, '0')).join(':')
+}
+
+function useTimeLeft(s: Interview) {
   const { save } = useLab()
-  const [left, setLeft] = useState(s.left),
-    [finish, end] = useState(false)
+  const [left, setLeft] = useState(s.left)
   useEffect(() => {
     if (!s.deadline) return
     function tick() {
       const t = Math.max(0, Math.ceil((s.deadline - Date.now()) / 1000))
       setLeft(t)
       if (t === 0)
-        save((d) => ({
-          session: d.session ? { ...d.session, finished: true, deadline: 0, left: 0 } : null,
-        }))
+        save((d) =>
+          d.session?.deadline === s.deadline
+            ? { session: { ...d.session, finished: true, deadline: 0, left: 0 } }
+            : {}
+        )
     }
     tick()
     const timer = setInterval(tick, 500)
     return () => clearInterval(timer)
   }, [s.deadline, save])
+  return s.deadline ? left : s.left
+}
+
+export function InterviewStatus({ session: s }: { session: Interview }) {
+  const left = useTimeLeft(s)
+  return (
+    <Link
+      className="interviewStatus"
+      to="mock"
+      label={s.finished ? 'View interview debrief' : 'Return to mock interview'}
+    >
+      <Timer size={16} />
+      {s.finished ? (
+        'Debrief'
+      ) : (
+        <>
+          {s.deadline ? 'Live' : 'Paused'} · {formatTime(left)}
+        </>
+      )}
+    </Link>
+  )
+}
+
+function Live({ s, l, patch }: { s: Interview; l: Scenario; patch: (v: Partial<Interview>) => void }) {
+  const left = useTimeLeft(s)
+  const [finish, end] = useState(false)
   const i = s.stage,
     steps = script(l),
     st = steps[i],
@@ -521,9 +558,7 @@ function Live({ s, l, patch }: { s: Interview; l: Scenario; patch: (v: Partial<I
         <h1>{l.title}</h1>
         <div className="flex items-center gap-2">
           <Timer size={20} />
-          <b className="tabular-nums text-lg">
-            {[Math.floor(left / 60), left % 60].map((n) => String(n).padStart(2, '0')).join(':')}
-          </b>
+          <b className="tabular-nums text-lg">{formatTime(left)}</b>
           <button
             className="btn"
             onClick={() => patch({ left, deadline: s.deadline ? 0 : Date.now() + left * 1000 })}

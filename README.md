@@ -1,5 +1,7 @@
 # DesignLab
 
+[Open DesignLab](https://designlab-snowy.vercel.app) · [Start a daily review](https://designlab-snowy.vercel.app/flashcards?mode=daily)
+
 A personal system design interview workbook built with Next.js, React, TypeScript, Tailwind CSS, Lucide and React Flow. The course and Java/Go sources ship with the app. No sign-in, remote database, AI subscription, or API key is required.
 
 ## Start locally
@@ -38,10 +40,18 @@ To deploy on a Node-capable Next.js host, set the project root to this folder, i
 | Low Level Design | 6 modeling lessons, 16 object design exercises, 16 self-contained Java examples and Go variants for the LRU cache and token bucket |
 | Design Patterns | 13 patterns with examples, costs and follow-up questions |
 | Playground | Clickable React Flow paths, pan, zoom, sequences, failure discussion, class relationships and schema views. Interactive labs cover traffic distribution, replication lag, sharding, hashing and consumer assignment. |
-| Practice | 155 question-bank prompts, 109 concept flashcards, 32 multiple-choice questions, a daily rotation, comparisons, revision notes and timed self-assessment |
+| Practice | 155 question-bank prompts, 155 flashcards with spaced review, 32 multiple-choice questions, a daily rotation, comparisons, revision notes and timed self-assessment |
 | Planning | 7-, 14- and 30-day curated plans with four activities per day, bookmarks, streaks, weak topics and notes |
 
-Use Ctrl+K or Command+K for search. Select the profile control to change your target, set a display name or back up your learning history. The moon button switches themes. On small screens the menu button opens navigation. The dashboard recommends an unfinished lesson, then flagged material, then another unfinished item.
+Use Ctrl+K or Command+K for search. Try “HLD URL shortener” or “LLD cache”. Use the arrow keys to select a result and Enter to open it. Select the profile control to change your target, set a display name or back up your learning history. The moon button switches themes. On small screens the menu button opens navigation. The dashboard recommends an unfinished lesson, then flagged material, then another unfinished item.
+
+## Daily review
+
+Open **Daily review** from the dashboard, Flashcards or Progress Tracker. Answer aloud, reveal the sample, then choose **Got it** or **Review again**. A round has up to five cards. It saves the current set and your ratings until the local day changes. It draws on weak and due topics first, then lessons you completed, bookmarked or visited, and finally the wider catalog.
+
+Successful reviews increase the interval through 1, 3, 7, 14 and 30 days. An early success keeps the scheduled date. A miss resets the interval to one day. Quiz attempts, self-scored interviews and manual flashcard ratings also update the schedule. Use **Flashcards → Due now** for the whole backlog or **Bookmarks** to focus on saved lessons.
+
+A running mock shows its countdown in the header when you open another page. Select the timer to return, or the debrief link after time runs out. Leaving the interview page keeps the clock running unless you pause first.
 
 ## Persistence and privacy
 

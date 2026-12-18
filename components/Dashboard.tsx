@@ -1,3 +1,4 @@
+import { ReviewLink } from './Review'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -78,6 +79,9 @@ export default function Dashboard() {
           </div>
         </div>
       </section>
+      <div className="mt-5">
+        <ReviewLink />
+      </div>
       <div className="between learningHeading">
         <h2>Learning paths</h2>
         <Link className="link" to="roadmap">

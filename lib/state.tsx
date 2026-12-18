@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react'
+import { validReviews, type Reviews } from './review'
 import { dateKey, find, quizzes } from './catalog'
 export type Note = { id: string; title: string; body: string; link: string; updated: string }
 export type Interview = {
@@ -32,6 +33,7 @@ export type RecordBook = {
   recent: string[]
   weak: string[]
   known: string[]
+  reviews?: Reviews
   steps?: Record<string, number>
   plan: number
   attempts: Record<string, { choice: string; right: boolean }>
@@ -125,6 +127,7 @@ export function validRecord(book: RecordBook): boolean {
       ))
   )
     return false
+  if (book.reviews !== undefined && !validReviews(book.reviews)) return false
   const m = book.session
   return (
     m === null ||

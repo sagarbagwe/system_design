@@ -258,6 +258,7 @@ for (const width of [360, 768, 1366]) {
       'mock',
       'questions',
       'flashcards',
+      'flashcards?mode=daily',
       'cheat-sheets',
       'playground',
       'notes',
@@ -344,4 +345,123 @@ test('filtered quiz shows reasoning before removing reviewed topics', async ({ p
   await page.getByLabel('Topic', { exact: true }).selectOption('To review')
   await page.locator('.quiz').first().locator('.option').first().click()
   await expect(page.locator('.quiz').first()).toContainText(quizzes[0].reason)
+})
+test('daily review prioritizes studied topics, resumes, and records tomorrow’s retry', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 820 })
+  await page.goto('/high-level-design/url-shortener')
+  await button(page, 'Mark complete').click()
+  await page.goto('/')
+  await page.locator('.reviewLink').click()
+  await expect(h(page)).toHaveText('Daily review')
+  await expect(page.locator('.recallPrompt')).toContainText('URL Shortener')
+  await button(page, 'Reveal answer').click()
+  await expect(page.locator('.recallAnswer')).toContainText('17.4 million')
+  await page.getByRole('button', { name: /Review again/ }).click()
+  await expect(page.getByText('Card 2 of 5')).toBeVisible()
+  const next = await page.locator('.recallPrompt').textContent()
+  await page.reload()
+  await expect(page.locator('.recallPrompt')).toHaveText(next!)
+  for (let i = 2; i <= 5; i++) {
+    await button(page, 'Reveal answer').click()
+    await page.getByRole('button', { name: /Got it/ }).click()
+  }
+  await expect(page.locator('.recallPrompt')).toContainText('4 of 5 recalled')
+  await page.getByRole('link', { name: 'View progress' }).click()
+  await expect(page.locator('.reviewLink')).toContainText('Daily review complete')
+  await expect(page.locator('.lessonrow').first()).toContainText('URL Shortener')
+  await page.clock.install()
+  await page.clock.fastForward(86400000)
+  await page.locator('.reviewLink').click()
+  await expect(page.locator('.recallPrompt')).toContainText('URL Shortener')
+  await expect(page.getByText('Card 1 of 5')).toBeVisible()
+})
+test('search supports keyboard selection, punctuation and HLD queries', async ({ page }) => {
+  await page.keyboard.press('Control+k')
+  const input = page.getByRole('combobox')
+  await expect(input).toBeFocused()
+  await input.fill('cache')
+  await input.press('ArrowDown')
+  await expect(input).toHaveAttribute('aria-activedescendant', 'match-1')
+  const name = await page.locator('#match-1 span').evaluate((el) => el.firstChild?.textContent)
+  await input.press('Enter')
+  await expect(h(page)).toHaveText(name!)
+  await page.keyboard.press('Control+k')
+  await input.fill('HLD URL-shortener')
+  await input.press('Enter')
+  await expect(h(page)).toHaveText('URL Shortener')
+})
+test('bookmarked flashcards include object design and cases', async ({ page }) => {
+  await page.goto('/low-level-design/lru-cache')
+  await button(page, 'Bookmark').click()
+  await nav(page, 'Flashcards').click()
+  await page.getByLabel('Topic', { exact: true }).selectOption('Bookmarks')
+  await expect(page.locator('.flip')).toContainText('LRU Cache')
+  await page.locator('.flip').click()
+  await expect(page.locator('.flip')).toContainText('Suggested answer')
+  await button(page, 'Got it').click()
+  await expect(page.locator('main')).toContainText('1 of 155')
+  await page.getByLabel('Topic', { exact: true }).selectOption('All topics')
+  await page.getByLabel('Filter questions').fill('url shortener')
+  await expect(page.locator('.flip')).toContainText('two writers')
+})
+test('interview indicator stays visible off page and opens the debrief after expiry', async ({
+  page,
+}) => {
+  await page.clock.install()
+  await nav(page, 'Mock Interviews').click()
+  await button(page, 'Start interview').click()
+  await button(page, 'Pause').click()
+  await nav(page, 'Dashboard').click()
+  await expect(page.locator('.interviewStatus')).toContainText('Paused')
+  await page.locator('.interviewStatus').click()
+  await button(page, 'Resume').click()
+  await nav(page, 'Flashcards').click()
+  await page.setViewportSize({ width: 320, height: 700 })
+  await expect(page.locator('.interviewStatus')).toContainText('Live')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await page.clock.fastForward(2701000)
+  await page.getByRole('link', { name: 'View interview debrief' }).click()
+  await expect(h(page)).toHaveText('Interview debrief')
+})
+
+test('a legacy backup replaces new progress and a new backup restores the daily review', async ({
+  page,
+}) => {
+  async function downloadRecord() {
+    await button(page, 'Settings').click()
+    const url = await page.getByText('Export', { exact: true }).getAttribute('href')
+    await button(page, 'Done').click()
+    return JSON.parse(decodeURIComponent(url!.split(',')[1]))
+  }
+  async function replaceRecord(book: unknown) {
+    await button(page, 'Settings').click()
+    await page
+      .locator('input[type=file]')
+      .setInputFiles({
+        name: 'record.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(book)),
+      })
+    await button(page, 'Replace study record').click()
+  }
+  const legacy = await downloadRecord()
+  expect(legacy.reviews).toBeUndefined()
+  await page.goto('/high-level-design/url-shortener')
+  await page.getByLabel('Interview step').selectOption('5')
+  await nav(page, 'Dashboard').click()
+  await page.locator('.reviewLink').click()
+  await button(page, 'Reveal answer').click()
+  await page.getByRole('button', { name: /Got it/ }).click()
+  await nav(page, 'Dashboard').click()
+  const updated = await downloadRecord()
+  expect(updated.reviews.round.ratings).toEqual([true])
+  await replaceRecord(legacy)
+  const restored = await downloadRecord()
+  expect(restored.reviews).toBeUndefined()
+  expect(restored.steps).toBeUndefined()
+  await replaceRecord(updated)
+  await page.locator('.reviewLink').click()
+  await expect(page.getByText('Card 2 of 5')).toBeVisible()
 })

@@ -10,7 +10,7 @@
 | Course integrity | 155 unique routes, 30 cases with 450 total prompts, 45 minutes per case, 32 quizzes with distinct choices, and 7-, 14- and 30-day plans. Checked source IDs, usage, example presence, diagram paths and hop counts. |
 | Teaching references | 105 linked entries returned source content during the research pass. Claims were reviewed against selected passages, with important qualifications recorded in the research notes. |
 | Standalone programs | 16 Java sources compiled and ran with assertions enabled. Both Go programs ran successfully. Also checked launching the Parking Lot example through the README’s Java source-file command. |
-| Browser | 18 of 18 Playwright tests passed in the final production run (1.7 minutes). The suite collects page exceptions and browser console errors as failures. |
+| Browser | 23 of 23 Playwright tests passed against the updated production build in Chromium (1.1 minutes). The suite collects page exceptions and browser console errors as failures. |
 
 ## Browser coverage
 
@@ -20,7 +20,14 @@
 - Checked persistence after refresh for theme, completion, saved lessons, notes, walkthrough step, quiz state and a paused interview. Exercised export, malformed import rejection and valid import.
 - Checked quiz explanation visibility, retry, weak-topic removal, flashcard feedback and mobile note creation and deletion.
 - Exercised mock difficulty selection, hints, answer recovery, pause, resume, simulated deadline expiry, rubric totals, debrief history and timed speaking.
-- Checked document widths across 18 routes at 360, 768 and 1366 CSS pixels. Also reviewed rendered screenshots of the dashboard, lesson, walkthrough and diagram layouts at desktop, tablet and phone sizes.
+- Checked document widths across 19 routes at 360, 768 and 1366 CSS pixels. Also reviewed rendered screenshots of the dashboard, lesson, walkthrough and diagram layouts at desktop, tablet and phone sizes.
+
+## Daily review release
+
+- Checked all 155 prompts and answers for presence. Tested interval changes, early retries, leap day, year rollover, duplicate ratings and malformed review data.
+- Verified the daily round resumes after refresh, includes a missed card the following day and survives a backup round trip. Imported an older backup and confirmed it clears newer review and walkthrough state.
+- Exercised keyboard search, bookmarked object design cards, high-level design questions, and a running or paused interview away from the mock page. Verified timer expiry opens a debrief link.
+- An additional 360-pixel check covered the Due now filter across a simulated day change and keyboard search for “LLD cache”.
 
 ## Interpretation
 

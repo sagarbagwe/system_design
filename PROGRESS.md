@@ -20,3 +20,11 @@
 - Expanded the catalog from 91 to 105 source links. Added documented engineering examples, case-specific follow-ups, labeled sequence actions, timed speaking practice and a vertical layout for narrow screens.
 - After the initial 16-test pass, added per-case position persistence and kept quiz feedback visible when practicing filtered questions. Corrected a misplaced reset in the interview setup handler. The final build, lint, content suite, 18 browser tests and 18 standalone program checks passed.
 - Started the Next.js production service on the private Cloud preview with restart on wake. Verified the application title and dashboard on the machine's non-loopback interface. Packaged source, environment-independent setup instructions, references and test results, and checked the ZIP contents.
+
+## Daily review and interview improvements
+
+- Reviewed the deployed dashboard, lesson, flashcard and progress views in Chromium at desktop and phone widths.
+- Expanded flashcards from 109 to 155, rewrote the 30 high-level design answers to address their prompts, and added bookmark and due-date filters.
+- Added up to five daily recall cards with local scheduling, per-card ratings, saved round state and links to revisit answers.
+- Improved keyboard search and kept the mock interview countdown and debrief accessible across pages.
+- Preserved older study records and fixed backup replacement so omitted walkthrough and review fields no longer retain previous data.
